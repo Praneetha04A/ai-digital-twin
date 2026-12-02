@@ -1,1 +1,64 @@
+# =====================================
+# AI DIGITAL TWIN PROJECT
+# =====================================
 
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Machine learning models
+models/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Data files
+data/raw/
+uploads/
+*.csv
+*.xlsx
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Build files
+dist/
+build/
+*.egg-info/
+
+# Secrets
+secrets.json
+credentials.json
