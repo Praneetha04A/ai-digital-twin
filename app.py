@@ -278,3 +278,33 @@ st.caption(
     "AI Digital Twin Platform | "
     "Machine Learning | Predictive Analytics"
 )
+
+def evaluate_reading_status(
+    temperature_c: float,
+    vibration_mm_s: float,
+    load_pct: float,
+    timestamp_s: float | None = None,
+) -> dict:
+    """Validate a single telemetry reading and return status/risk metadata."""
+    try:
+        from digital_twin import DigitalTwinEngine, TelemetryReading
+        import time
+
+        engine = DigitalTwinEngine()
+        ts = time.time() if timestamp_s is None else timestamp_s
+        reading = TelemetryReading(
+            timestamp_s=ts,
+            temperature_c=float(temperature_c),
+            vibration_mm_s=float(vibration_mm_s),
+            load_pct=float(load_pct),
+        )
+        assessment = engine.ingest(reading, now_s=ts)
+        return {
+            "ok": True,
+            "status": assessment.status,
+            "health_score": assessment.health_score,
+            "failure_risk": assessment.failure_risk,
+            "reasons": assessment.reasons,
+        }
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
