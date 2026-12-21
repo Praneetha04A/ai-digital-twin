@@ -236,3 +236,34 @@ if __name__ == "__main__":
     for reading in simulator.generate_batch(10):
 
         print(reading)
+
+import random
+from typing import Iterator
+
+try:
+    from digital_twin import TelemetryReading
+except ImportError:
+    TelemetryReading = None  # type: ignore[assignment,misc]
+
+
+def stream_telemetry(
+    steps: int = 10,
+    seed: int = 42,
+    dt_s: float = 1.0,
+) -> Iterator[dict]:
+    """Yield deterministic simulated telemetry dicts for stream ingestion."""
+    rng = random.Random(seed)
+    temp_c = 68.0
+    vib_mm_s = 2.1
+    load_pct = 55.0
+
+    for step in range(steps):
+        temp_c = max(20.0, temp_c + rng.uniform(-1.5, 2.8))
+        vib_mm_s = max(0.2, vib_mm_s + rng.uniform(-0.35, 0.55))
+        load_pct = max(0.0, min(100.0, load_pct + rng.uniform(-4.0, 5.0)))
+        yield {
+            "timestamp_s": float(step) * dt_s,
+            "temperature_c": round(temp_c, 2),
+            "vibration_mm_s": round(vib_mm_s, 2),
+            "load_pct": round(load_pct, 2),
+        }
