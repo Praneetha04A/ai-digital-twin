@@ -126,3 +126,8 @@ and providing predictive maintenance insights.
 - 3D digital twin visualization
 - Remaining Useful Life prediction
 - Automated maintenance alerts
+
+## Architecture
+```text
+simulator.py  --->  digital_twin.py  --->  app.py
+ (telemetry)         (state & ML)       (Streamlit UI)
